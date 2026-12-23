@@ -6,6 +6,7 @@ import { Message, type PageProps } from "../../../message.tsx";
 import { EVENT_STATUS } from "../../status.ts";
 import { EVENT_ERRORS } from "../event-form.tsx";
 import { CheckInSection } from "./checkin-section.tsx";
+import { DashboardSection } from "./dashboard-section.tsx";
 import { EditSection } from "./edit-section.tsx";
 import { PublishSection } from "./publish-section.tsx";
 
@@ -26,6 +27,7 @@ export default async function ManageEventPage({ params, searchParams }: PageProp
         {event.capacity} · {formatPrice(event.priceCents)}
       </p>
       <p>À venda: {event.status === "published" ? "Sim" : "Não"}</p>
+      <DashboardSection organizerId={user.id} eventId={event.id} />
       <PublishSection event={event} />
       <CheckInSection event={event} search={search} />
       <EditSection event={event} search={search} />
