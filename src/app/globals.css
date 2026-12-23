@@ -66,6 +66,11 @@ label {
   gap: 0.25rem;
   font-weight: 600;
 }
+label.check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
 input {
   font: inherit;
   padding: 0.5rem;

@@ -18,7 +18,8 @@ export function CheckInSection({ event, search }: { event: Event; search: Search
   return (
     <section>
       <h2>Check-in</h2>
-      <Message search={search} name="checkin" texts={SUCCESS} kind="ok" />
+      {/* Página recarregada depois do cancelamento não pode continuar anunciando a entrada. */}
+      {event.status !== "cancelled" && <Message search={search} name="checkin" texts={SUCCESS} kind="ok" />}
       <Message search={search} name="checkin" texts={ERRORS} />
       {event.status === "cancelled" ? (
         // Sem repetir o texto quando ele já é o resultado do envio.
