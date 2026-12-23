@@ -3,7 +3,7 @@
   "features": {
     "F01": { "name": "Fundação, harness e contas", "wave": 1, "dir": "docs/features/F01-fundacao", "status": "done", "report": "docs/features/F01-fundacao/evals/2026-12-23T14-44-30Z.md" },
     "F02": { "name": "Eventos do organizador", "wave": 2, "dir": "docs/features/F02-eventos", "status": "pending", "report": null },
-    "F03": { "name": "Motor de compra e gateway", "wave": 3, "dir": "docs/features/F03-compra", "status": "pending", "report": null },
+    "F03": { "name": "Motor de compra e gateway", "wave": 3, "dir": "docs/features/F03-compra", "status": "rejected", "report": "docs/features/F03-compra/evals/2026-12-23T14-54-46Z.md" },
     "F04": { "name": "Vitrine e Meus ingressos", "wave": 4, "dir": "docs/features/F04-vitrine", "status": "pending", "report": null },
     "F05": { "name": "API de parceiros", "wave": 4, "dir": "docs/features/F05-api-parceiros", "status": "pending", "report": null },
     "F06": { "name": "Check-in", "wave": 4, "dir": "docs/features/F06-check-in", "status": "pending", "report": null },
