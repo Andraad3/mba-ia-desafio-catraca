@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { query } from "#server/db.ts";
+import { createEvent, type EventForm, publishEvent } from "#server/events.ts";
+import { toLocalInput } from "#server/format.ts";
+import { newId } from "#server/ids.ts";
+import type { Role } from "#server/users.ts";
+
+const DAY = 24 * 60 * 60 * 1000;
+export const inDays = (days: number) => toLocalInput(new Date(Date.now() + days * DAY));
+
+export async function newUser(role: Role = "organizer") {
+  const user = { id: newId("usr"), email: `${randomUUID()}@example.com` };
+  await query("INSERT INTO users (id, name, email, password_hash, role) VALUES ($1, 'Teste', $2, 'x', $3)", [
+    user.id,
+    user.email,
+    role,
+  ]);
+  return user;
+}
+
+export const eventForm = (changes: Partial<EventForm> = {}): EventForm => ({
+  name: "Jazz no Porão",
+  startsAt: inDays(30),
+  venue: "Bar do Teste",
+  capacity: "5",
+  price: "100,00",
+  ...changes,
+});
+
+export async function newDraft(organizerId: string, changes: Partial<EventForm> = {}): Promise<string> {
+  const result = await createEvent(organizerId, eventForm(changes));
+  assert.ok("id" in result);
+  return result.id;
+}
+
+export async function newPublished(organizerId: string, changes: Partial<EventForm> = {}): Promise<string> {
+  const id = await newDraft(organizerId, changes);
+  assert.equal(await publishEvent(organizerId, id), null);
+  return id;
+}
