@@ -11,6 +11,7 @@ Porta de entrada dos agentes. A Catraca vende ingressos para eventos pequenos. O
 | Gates (lint, tipos, testes, documentos) | `./scripts/gates.sh` |
 | Rodar a seed de novo | `./scripts/seed.sh` |
 | Avaliar uma feature | `./scripts/evaluate.sh F01` |
+| Reconstruir `docs/state.json` pelos relatórios (inclusive após conflito) | `node scripts/sync-state.mjs` |
 | Fluxo do avaliador (passos 2 a 16) | `node scripts/flow.mjs` |
 
 O runtime é só Docker; no host bastam Git e Node LTS. Não suba servidor direto no host.
