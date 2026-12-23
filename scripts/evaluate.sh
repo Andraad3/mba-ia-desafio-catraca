@@ -18,6 +18,10 @@ mkdir -p "$dir/evals"
 
 ./scripts/up.sh
 
+# O sandbox do avaliador não escreve em ~/.docker.
+BUILDX_CONFIG="$(mktemp -d)"
+export BUILDX_CONFIG
+
 codex exec --model "$model" -c model_reasoning_effort="$effort" \
   -s workspace-write -c sandbox_workspace_write.network_access=true - <<PROMPT
 Você é o avaliador independente da feature $feature. Você não a implementou e não deve confiar em quem implementou.

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
 
-const config: NextConfig = { serverExternalPackages: ["pg"], poweredByHeader: false };
+const config: NextConfig = { output: "standalone", serverExternalPackages: ["pg"], poweredByHeader: false };
 
 export default config;
