@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { query } from "#server/db.ts";
 import { createEvent, type EventForm, publishEvent } from "#server/events.ts";
 import { toLocalInput } from "#server/format.ts";
+import { processDueResponses } from "#server/gateway.ts";
 import { newId } from "#server/ids.ts";
 import type { Role } from "#server/users.ts";
 
@@ -38,4 +39,16 @@ export async function newPublished(organizerId: string, changes: Partial<EventFo
   const id = await newDraft(organizerId, changes);
   assert.equal(await publishEvent(organizerId, id), null);
   return id;
+}
+
+export const card = (ending: string) => `400000000000${ending}`;
+
+export async function statusOf(ticketId: string): Promise<string | undefined> {
+  return (await query("SELECT status FROM tickets WHERE id = $1", [ticketId]))[0]?.status;
+}
+
+/** Antecipa a resposta agendada do gateway para agora e a processa. */
+export async function gatewayAnswers(ticketId: string): Promise<void> {
+  await query("UPDATE gateway_responses SET respond_at = now() WHERE ticket_id = $1", [ticketId]);
+  await processDueResponses();
 }

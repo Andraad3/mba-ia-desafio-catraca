@@ -65,9 +65,7 @@ extra="$(git status --porcelain --untracked-files=all | grep -vF "$report" || tr
 [[ -z "$extra" ]] || { echo "O avaliador alterou outros arquivos: $extra" >&2; exit 1; }
 
 verdict="$(grep -oP '^- \*\*Veredito:\*\* \K\w+' "$report")"
-status=$([[ "$verdict" == APROVADO ]] && echo done || echo rejected)
-sed -i.bak -E "/\"$feature\":/ s#\"status\": \"[^\"]*\", \"report\": [^ ]+#\"status\": \"$status\", \"report\": \"$report\"#" docs/state.json
-rm -f docs/state.json.bak
+node scripts/sync-state.mjs
 git add "$report" docs/state.json
 git commit -qm "test($feature): registrar avaliação — $verdict"
 echo "$feature: $verdict ($report)"
