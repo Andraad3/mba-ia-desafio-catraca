@@ -34,3 +34,5 @@ export async function readForm<K extends string>(
   });
   return Object.fromEntries(entries);
 }
+
+export const notFound = () => new Response("Evento não encontrado", { status: 404 });

@@ -9,17 +9,15 @@ COPY . .
 
 FROM source AS build
 RUN --mount=type=cache,target=/app/.next/cache npm run build
-RUN npm prune --omit=dev
 
 FROM node:24-alpine AS app
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
-COPY --from=build /app/package.json /app/next.config.ts ./
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/.next ./.next
-COPY --from=build /app/src ./src
-COPY --from=build /app/migrations ./migrations
-RUN chown node:node /app/.next && mkdir -p /app/.next/cache && chown -R node:node /app/.next/cache
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
+# A saída standalone já traz só as dependências usadas, inclusive o pg, que a migração e a seed usam.
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY src ./src
+COPY migrations ./migrations
 USER node
 EXPOSE 3000
-CMD ["sh", "-c", "node src/cli/migrate.ts && node src/cli/seed.ts && exec node node_modules/next/dist/bin/next start -p 3000"]
+CMD ["sh", "-c", "node src/cli/migrate.ts && node src/cli/seed.ts && exec node server.js"]
