@@ -20,8 +20,8 @@ export type EventForm = Record<(typeof EVENT_FIELDS)[number], string>;
 export type EventFormError = "nome" | "local" | "data" | "data_passada" | "lotacao" | "preco";
 type EventData = Pick<Event, "name" | "startsAt" | "venue" | "capacity" | "priceCents">;
 
-const MAX_CAPACITY = 100_000;
-const MAX_PRICE_CENTS = 10_000_000;
+/** Maior valor que cabe nas colunas `integer` de lotação e preço. O brief não define teto. */
+const MAX_INTEGER = 2_147_483_647;
 
 const COLUMNS = `e.id, e.name, e.starts_at AS "startsAt", e.venue, e.capacity,
   e.price_cents AS "priceCents", e.status, ${OCCUPIED_SEATS} AS occupied`;
@@ -37,8 +37,8 @@ export function parseEventForm(form: EventForm, now = new Date()): EventData | {
   if (!startsAt) return { error: "data" };
   if (startsAt <= now) return { error: "data_passada" };
   if (!venue || venue.length > 200) return { error: "local" };
-  if (capacity < 1 || capacity > MAX_CAPACITY) return { error: "lotacao" };
-  if (!priceCents || priceCents > MAX_PRICE_CENTS) return { error: "preco" };
+  if (capacity < 1 || capacity > MAX_INTEGER) return { error: "lotacao" };
+  if (!priceCents || priceCents > MAX_INTEGER) return { error: "preco" };
   return { name, startsAt, venue, capacity, priceCents };
 }
 
