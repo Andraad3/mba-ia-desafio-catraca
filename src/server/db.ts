@@ -15,8 +15,12 @@ function getPool(): pg.Pool {
   return shared.catracaPool;
 }
 
+/** O PostgreSQL recusa o byte nulo em texto. Trocado, o valor só deixa de encontrar registros. */
+const withoutNull = (param: unknown) =>
+  typeof param === "string" ? param.replaceAll("\0", "\uFFFD") : param;
+
 export async function query<T extends pg.QueryResultRow>(sql: string, params: unknown[] = []): Promise<T[]> {
-  return (await getPool().query<T>(sql, params)).rows;
+  return (await getPool().query<T>(sql, params.map(withoutNull))).rows;
 }
 
 export async function withTransaction<T>(work: (tx: Db) => Promise<T>): Promise<T> {

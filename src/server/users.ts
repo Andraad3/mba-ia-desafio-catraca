@@ -11,7 +11,7 @@ export const MIN_PASSWORD_LENGTH = 8;
 export function parseEmail(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const email = raw.trim().toLowerCase();
-  return email.length <= 254 && EMAIL.test(email) ? email : null;
+  return email.length <= 254 && !email.includes("\0") && EMAIL.test(email) ? email : null;
 }
 
 export type SignupError = "nome" | "email" | "senha" | "email_em_uso";
