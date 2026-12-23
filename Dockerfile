@@ -1,15 +1,15 @@
 FROM node:24-alpine AS deps
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1 NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false
 COPY package.json package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline
 
 FROM deps AS source
 COPY . .
 
 FROM source AS build
 RUN --mount=type=cache,target=/app/.next/cache npm run build
-RUN npm prune --omit=dev --no-audit --no-fund
+RUN npm prune --omit=dev
 
 FROM node:24-alpine AS app
 WORKDIR /app
