@@ -1,4 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { query } from "#server/db.ts";
+import type { TicketStatus } from "#server/purchase.ts";
 
 const sha256 = (text: string) => createHash("sha256").update(text).digest();
 
@@ -20,4 +22,22 @@ export function withPartnerKey<Args extends unknown[]>(
 ): (request: Request, ...args: Args) => Promise<Response> {
   return async (request, ...args) =>
     hasPartnerKey(request) ? handler(request, ...args) : partnerJson({ error: "unauthorized" }, 401);
+}
+
+type PartnerTicket = {
+  ticketId: string;
+  code: string;
+  eventId: string;
+  status: TicketStatus;
+  checkedIn: boolean;
+};
+
+/** Qualquer ingresso, vendido na vitrine ou pela API. */
+export async function findPartnerTicket(ticketId: string): Promise<PartnerTicket | null> {
+  const [ticket] = await query<PartnerTicket>(
+    `SELECT id AS "ticketId", code, event_id AS "eventId", status, checked_in_at IS NOT NULL AS "checkedIn"
+     FROM tickets WHERE id = $1`,
+    [ticketId],
+  );
+  return ticket ?? null;
 }
