@@ -9,6 +9,7 @@ export const EVENT_ERRORS = {
   preco: "O preço precisa ser um valor em reais maior que zero",
   lotacao_ocupada: "A lotação não pode ficar menor que as vagas ocupadas",
   cancelado: "Evento cancelado não pode ser alterado",
+  nao_publicado: "Só um evento publicado pode ser cancelado",
   ja_publicado: "Este evento já está publicado",
 };
 
