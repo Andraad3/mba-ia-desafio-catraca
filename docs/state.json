@@ -8,6 +8,6 @@
     "F05": { "name": "API de parceiros", "wave": 4, "dir": "docs/features/F05-api-parceiros", "status": "done", "report": "docs/features/F05-api-parceiros/evals/2026-12-23T15-08-16Z.md" },
     "F06": { "name": "Check-in", "wave": 4, "dir": "docs/features/F06-check-in", "status": "done", "report": "docs/features/F06-check-in/evals/2026-12-23T15-06-59Z.md" },
     "F07": { "name": "Cancelamento", "wave": 5, "dir": "docs/features/F07-cancelamento", "status": "done", "report": "docs/features/F07-cancelamento/evals/2026-12-23T15-16-31Z.md" },
-    "F08": { "name": "Painel do evento", "wave": 5, "dir": "docs/features/F08-painel", "status": "pending", "report": null }
+    "F08": { "name": "Painel do evento", "wave": 5, "dir": "docs/features/F08-painel", "status": "done", "report": "docs/features/F08-painel/evals/2026-12-23T15-21-25Z.md" }
   }
 }
