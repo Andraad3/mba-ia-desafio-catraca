@@ -5,14 +5,20 @@ import { type Event, findEventOnSale } from "#server/events.ts";
 import { formatDateTime, formatPrice } from "#server/format.ts";
 import { availableSeats } from "#server/seats.ts";
 import type { User } from "#server/users.ts";
-import type { PageProps } from "../../message.tsx";
+import { Message, type PageProps } from "../../message.tsx";
 
-export default async function EventPage({ params }: PageProps<{ id: string }>) {
+const ERRORS = {
+  sold_out: "Ingressos esgotados",
+  invalid_request: "Informe um cartão com 16 dígitos",
+};
+
+export default async function EventPage({ params, searchParams }: PageProps<{ id: string }>) {
   const event = await findEventOnSale((await params).id);
   if (!event) notFound();
   return (
     <>
       <h1>{event.name}</h1>
+      <Message search={await searchParams} name="erro" texts={ERRORS} />
       <p>
         {formatDateTime(event.startsAt)} · {event.venue} · {formatPrice(event.priceCents)}
       </p>
@@ -30,12 +36,12 @@ function Purchase({ event, user }: { event: Event; user: User | null }) {
   return (
     <>
       <p>{`Vagas disponíveis: ${seats}`}</p>
-      <PurchaseByRole user={user} />
+      <PurchaseByRole eventId={event.id} user={user} />
     </>
   );
 }
 
-function PurchaseByRole({ user }: { user: User | null }) {
+function PurchaseByRole({ eventId, user }: { eventId: string; user: User | null }) {
   if (!user) {
     return (
       <p>
@@ -44,5 +50,13 @@ function PurchaseByRole({ user }: { user: User | null }) {
     );
   }
   if (user.role === "organizer") return <p>Contas de organizador não compram ingressos.</p>;
-  return null;
+  return (
+    <form action={`/eventos/${eventId}/comprar`} method="post" className="stack">
+      <label>
+        Número do cartão (16 dígitos)
+        <input name="cardNumber" inputMode="numeric" required autoComplete="cc-number" />
+      </label>
+      <button type="submit">Comprar</button>
+    </form>
+  );
 }
