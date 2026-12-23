@@ -30,7 +30,7 @@ export async function readForm<K extends string>(
   const form = await request.formData().catch(() => new FormData());
   const entries = fields.map((field) => {
     const value = form.get(field);
-    return [field, typeof value === "string" ? value : ""];
+    return [field, typeof value === "string" ? value.replaceAll("\0", "") : ""];
   });
   return Object.fromEntries(entries);
 }

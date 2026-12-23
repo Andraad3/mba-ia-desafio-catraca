@@ -95,6 +95,7 @@ export async function lockEvent(
   eventId: string,
   organizerId?: string,
 ): Promise<(Event & { organizerId: string }) | null> {
+  if (eventId.includes("\0")) return null;
   await tx.query("SELECT 1 FROM events WHERE id = $1 FOR UPDATE", [eventId]);
   // Consulta separada: a contagem precisa de um retrato do banco tirado depois de obter a trava.
   const { rows } = await tx.query<Event & { organizerId: string }>(

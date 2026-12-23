@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { closePool, query } from "#server/db.ts";
+import { findPartnerTicket } from "#server/partner.ts";
+import { purchaseTicket } from "#server/purchase.ts";
 import { POST as purchase } from "../src/app/api/partner/events/[eventId]/purchases/route.ts";
 import { GET as listEvents } from "../src/app/api/partner/events/route.ts";
 import { GET as getTicket } from "../src/app/api/partner/tickets/[ticketId]/route.ts";
@@ -167,4 +169,15 @@ test("XF-F05-F03-2: 30 compras simultâneas em 5 vagas dão 5 respostas 202 e 25
     assert.equal(responses.filter((response) => response.status === 409).length, 25);
     assert.equal((await listed(eventId))?.availableSeats, 0);
   }
+});
+
+test("byte nulo é entrada inválida ou id inexistente, não erro interno", async () => {
+  const cardNumber = card("0001");
+  assert.deepEqual(await purchaseTicket({ eventId: "evt_x", email: "a\0@example.com", cardNumber }), {
+    error: "invalid_request",
+  });
+  assert.deepEqual(await purchaseTicket({ eventId: "evt_\0", email: "a@example.com", cardNumber }), {
+    error: "event_not_available",
+  });
+  assert.equal(await findPartnerTicket("tkt_\0"), null);
 });
