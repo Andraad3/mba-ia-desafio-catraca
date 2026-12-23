@@ -54,6 +54,14 @@ test("R01: campos inválidos são rejeitados", () => {
   for (const [changes, error] of cases) assert.deepEqual(parseEventForm(eventForm(changes)), { error });
 });
 
+test("R01: não há teto de lotação nem de preço além do que cabe no banco", async () => {
+  const organizer = await newUser();
+  const id = await newDraft(organizer.id, { capacity: "2147483647", price: "21474836,47" });
+  const event = await findOwnedEvent(organizer.id, id);
+  assert.deepEqual([event?.capacity, event?.priceCents], [2_147_483_647, 2_147_483_647]);
+  assert.deepEqual(parseEventForm(eventForm({ capacity: "2147483648" })), { error: "lotacao" });
+});
+
 test("R02: nasce rascunho e só o publicado está à venda", async () => {
   const organizer = await newUser();
   const id = await newDraft(organizer.id);
