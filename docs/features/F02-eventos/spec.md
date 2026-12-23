@@ -7,7 +7,7 @@
 - **Dono:** leitura e escrita conferem o `organizer_id`. Evento alheio e inexistente dão a mesma resposta 404, sem revelar qual é o caso.
 - **Data e hora:** o campo `datetime-local` é lido como horário de Brasília (UTC−3, sem horário de verão). Datas que não existem, como 31/02, são rejeitadas.
 - **Preço:** aceita `100`, `100,00`, `100.00` e `1.000,00`; é guardado em centavos inteiros.
-- **Limites técnicos:** lotação até 100.000 e preço até R$ 100.000,00.
+- **Limites técnicos:** o brief não define teto. O único limite é o do inteiro de 32 bits do banco: 2.147.483.647 lugares e R$ 21.474.836,47.
 - **Erro de formulário:** volta com um código fixo e com os valores digitados, para não obrigar a redigitar.
 - **Página de gestão por seções:** cada seção é um componente em arquivo próprio. Check-in, cancelamento e painel entram como novos arquivos, com pouco conflito.
 
