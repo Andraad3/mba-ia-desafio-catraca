@@ -1,0 +1,129 @@
+:root {
+  --ink: #1d1b26;
+  --muted: #666174;
+  --line: #dcd8e3;
+  --accent: #5b2bb5;
+  --error: #a3182a;
+  --ok: #14683a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fbfafc;
+  font:
+    16px / 1.5 system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+header nav,
+header nav form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+main {
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+a {
+  color: var(--accent);
+}
+section,
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+section h2 {
+  margin-top: 0;
+}
+form.stack {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 26rem;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+input {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #8d879b;
+  border-radius: 6px;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  justify-self: start;
+}
+button.link {
+  padding: 0;
+  color: var(--accent);
+  background: none;
+}
+button.danger {
+  background: var(--error);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+dl.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+dl.metrics dt {
+  color: var(--muted);
+}
+dl.metrics dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+}
+.message {
+  font-weight: 600;
+}
+.message.error {
+  color: var(--error);
+}
+.message.ok {
+  color: var(--ok);
+}
