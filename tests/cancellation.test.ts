@@ -7,6 +7,8 @@ import { findOwnedEvent, listEventsOnSale, publishEvent, updateEvent } from "#se
 import { processDueResponses } from "#server/gateway.ts";
 import { purchaseTicket } from "#server/purchase.ts";
 import { availableSeats } from "#server/seats.ts";
+import { createSession } from "#server/session.ts";
+import { POST } from "../src/app/organizador/eventos/[id]/cancelar/route.ts";
 import { card, eventForm, gatewayAnswers, newDraft, newPublished, newUser, statusOf } from "./support.ts";
 
 after(closePool);
@@ -223,4 +225,27 @@ test("R11: de 5 cancelamentos simultâneos, só um vale", async () => {
   const results = await Promise.all(Array.from({ length: 5 }, () => cancelEvent(organizer.id, eventId)));
   assert.equal(results.filter((result) => result === null).length, 1);
   assert.equal(results.filter((result) => result?.error === "cancelado").length, 4);
+});
+
+test("rota: cada situação responde como a spec, e só o dono cancela", async () => {
+  const submit = async (eventId: string, userId?: string) => {
+    const cookie = userId ? ((await createSession(userId)).split(";")[0] ?? "") : "";
+    const request = new Request("http://x/", { method: "POST", headers: { cookie } });
+    const response = await POST(request, { params: Promise.resolve({ id: eventId }) });
+    return [response.status, response.headers.get("location")];
+  };
+  const organizer = await newUser();
+  const eventId = await newPublished(organizer.id);
+  const page = `/organizador/eventos/${eventId}`;
+  assert.deepEqual(await submit(eventId), [303, "/entrar"]);
+  assert.deepEqual(await submit(eventId, (await newUser("participant")).id), [303, "/"]);
+  assert.deepEqual(await submit(eventId, (await newUser()).id), [404, null]);
+  assert.equal((await findOwnedEvent(organizer.id, eventId))?.status, "published");
+  assert.deepEqual(await submit(eventId, organizer.id), [303, `${page}?ok=cancelado`]);
+  assert.deepEqual(await submit(eventId, organizer.id), [303, `${page}?erro=cancelado`]);
+  const draft = await newDraft(organizer.id);
+  assert.deepEqual(await submit(draft, organizer.id), [
+    303,
+    `/organizador/eventos/${draft}?erro=nao_publicado`,
+  ]);
 });
